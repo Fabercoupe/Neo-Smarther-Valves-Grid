@@ -26,6 +26,16 @@ Installare tramite HACS:
 
 > **IMPORTANTE:** Ricordati di sostituire `climate.smarther_thermostat_heater_cooler` con l'ID della tua entità termostato centrale per far funzionare le animazioni.
 
+---
+
+## 💖 Sostieni lo sviluppo
+
+Se trovi utili le mie repository e vuoi sostenere il mio lavoro, puoi offrirmi un caffè tramite PayPal! Ogni contributo è molto apprezzato.
+
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://www.paypal.me/Fabercoupe)
+
+---
+
 # INGLESE
 
 # Neo-Smarther-Valves-Grid 🌡️
@@ -53,3 +63,13 @@ Install via HACS:
 4. Add "Manual" cards and paste the code, customizing your entities.
 
 > **IMPORTANT:** Remember to replace `climate.smarther_thermostat_heater_cooler` with your central thermostat entity ID to enable the heating animations.
+
+---
+
+## 💖 Support the Development
+
+If you find my repositories useful and would like to support my work, feel free to buy me a coffee via PayPal! Every contribution is greatly appreciated and helps me keep the projects alive.
+
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://www.paypal.me/Fabercoupe)
+
+---

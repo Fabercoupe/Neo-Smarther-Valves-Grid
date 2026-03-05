@@ -1,0 +1,372 @@
+square: false
+type: grid
+columns: 3
+cards:
+  - type: custom:button-card
+    entity: climate.termostato_soggiorno
+    show_name: false
+    show_icon: false
+    show_label: true
+    styles:
+      grid:
+        - grid-template-areas: "'info' 'status'"
+        - grid-template-rows: 1fr 32px
+        - row-gap: 0px
+      card:
+        - border-radius: 12px 0px 12px 0px
+        - height: 110px
+        - width: 130px
+        - padding: 0px
+        - background-color: "#1c1c1c"
+        - border: 3px solid rgba(194, 171, 96, 0.3)
+        - overflow: hidden
+        - position: relative
+        - background-image: |
+            [[[
+              const s = states['climate.smarther_thermostat_heater_cooler'];
+              const isHeating = (entity.state === 'heat' && s && s.attributes.hvac_action === 'heating');
+              if (isHeating) return 'radial-gradient(circle at 50% 35%, rgba(255,111,34,0.35) 0%, rgba(255,111,34,0) 70%)';
+              return 'none';
+            ]]]
+        - animation: |
+            [[[ 
+              const s = states['climate.smarther_thermostat_heater_cooler'];
+              const isHeating = (entity.state === 'heat' && s && s.attributes.hvac_action === 'heating');
+              return isHeating ? 'pulse-glow 2s infinite' : 'none';
+            ]]]
+      custom_fields:
+        status:
+          - justify-self: stretch
+          - align-self: end
+    custom_fields:
+      info: |
+        [[[
+          const ct = entity.attributes.current_temperature ?? 0;
+          const parts = ct.toFixed(1).split('.');
+          return `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%;">
+              <div style="font-size: 13px; font-weight: 800; color: #c2ab60; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px;">SOGGIORNO</div>
+              <div style="display: flex; align-items: baseline; color: white; line-height: 0.8; margin-top: 8px;">
+                <span style="font-size: 52px; font-weight: 600; letter-spacing: -2px;">${parts[0]}</span>
+                <span style="font-size: 24px; font-weight: 500; opacity: 0.8; margin-left: 1px;">.${parts[1]}°</span>
+              </div>
+            </div>`;
+        ]]]
+      status: |
+        [[[
+          const st = entity.attributes.temperature ?? 0;
+          const color = 'rgb(194, 171, 96)'; 
+          return `
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${color}; color: white; font-weight: 800; font-size: 14px;">
+              SET: ${st}°
+            </div>`;
+        ]]]
+    extra_styles: |
+      @keyframes pulse-glow {
+        0% { filter: brightness(1); }
+        50% { filter: brightness(1.3); }
+        100% { filter: brightness(1); }
+      }
+  - type: custom:button-card
+    entity: climate.termostato_camera
+    show_name: false
+    show_icon: false
+    show_label: true
+    styles:
+      grid:
+        - grid-template-areas: "'info' 'status'"
+        - grid-template-rows: 1fr 32px
+        - row-gap: 0px
+      card:
+        - border-radius: 12px 0px 12px 0px
+        - height: 110px
+        - width: 130px
+        - padding: 0px
+        - background-color: "#1c1c1c"
+        - border: 3px solid rgba(194, 171, 96, 0.3)
+        - overflow: hidden
+        - position: relative
+        - background-image: |
+            [[[
+              const s = states['climate.smarther_thermostat_heater_cooler'];
+              const isHeating = (entity.state === 'heat' && s && s.attributes.hvac_action === 'heating');
+              if (isHeating) return 'radial-gradient(circle at 50% 35%, rgba(255,111,34,0.35) 0%, rgba(255,111,34,0) 70%)';
+              return 'none';
+            ]]]
+        - animation: |
+            [[[ 
+              const s = states['climate.smarther_thermostat_heater_cooler'];
+              const isHeating = (entity.state === 'heat' && s && s.attributes.hvac_action === 'heating');
+              return isHeating ? 'pulse-glow 2s infinite' : 'none';
+            ]]]
+      custom_fields:
+        status:
+          - justify-self: stretch
+          - align-self: end
+    custom_fields:
+      info: |
+        [[[
+          const ct = entity.attributes.current_temperature ?? 0;
+          const parts = ct.toFixed(1).split('.');
+          return `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%;">
+              <div style="font-size: 13px; font-weight: 800; color: #c2ab60; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px;">CAMERA</div>
+              <div style="display: flex; align-items: baseline; color: white; line-height: 0.75; margin-top: 12px;">
+                <span style="font-size: 52px; font-weight: 600; letter-spacing: -2px;">${parts[0]}</span>
+                <span style="font-size: 24px; font-weight: 500; opacity: 0.8; margin-left: 1px;">.${parts[1]}°</span>
+              </div>
+            </div>`;
+        ]]]
+      status: |
+        [[[
+          const st = entity.attributes.temperature ?? 0;
+          const color = 'rgb(155, 89, 182)'; // VIOLA PER LE CAMERE
+          return `
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${color}; color: white; font-weight: 800; font-size: 14px;">
+              SET: ${st}°
+            </div>`;
+        ]]]
+    extra_styles: |
+      @keyframes pulse-glow {
+        0% { filter: brightness(1); }
+        50% { filter: brightness(1.3); }
+        100% { filter: brightness(1); }
+      }
+  - type: custom:button-card
+    entity: climate.termostato_cameretta
+    show_name: false
+    show_icon: false
+    show_label: true
+    styles:
+      grid:
+        - grid-template-areas: "'info' 'status'"
+        - grid-template-rows: 1fr 32px
+        - row-gap: 0px
+      card:
+        - border-radius: 12px 0px 12px 0px
+        - height: 110px
+        - width: 130px
+        - padding: 0px
+        - background-color: "#1c1c1c"
+        - border: 3px solid rgba(194, 171, 96, 0.3)
+        - overflow: hidden
+        - position: relative
+        - background-image: |
+            [[[
+              const s = states['climate.smarther_thermostat_heater_cooler'];
+              const isHeating = (entity.state === 'heat' && s && s.attributes.hvac_action === 'heating');
+              if (isHeating) return 'radial-gradient(circle at 50% 35%, rgba(255,111,34,0.35) 0%, rgba(255,111,34,0) 70%)';
+              return 'none';
+            ]]]
+        - animation: |
+            [[[ 
+              const s = states['climate.smarther_thermostat_heater_cooler'];
+              const isHeating = (entity.state === 'heat' && s && s.attributes.hvac_action === 'heating');
+              return isHeating ? 'pulse-glow 2s infinite' : 'none';
+            ]]]
+      custom_fields:
+        status:
+          - justify-self: stretch
+          - align-self: end
+    custom_fields:
+      info: |
+        [[[
+          const ct = entity.attributes.current_temperature ?? 0;
+          const parts = ct.toFixed(1).split('.');
+          return `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%;">
+              <div style="font-size: 13px; font-weight: 800; color: #c2ab60; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px;">CAMERETTA</div>
+              <div style="display: flex; align-items: baseline; color: white; line-height: 0.75; margin-top: 12px;">
+                <span style="font-size: 52px; font-weight: 600; letter-spacing: -2px;">${parts[0]}</span>
+                <span style="font-size: 24px; font-weight: 500; opacity: 0.8; margin-left: 1px;">.${parts[1]}°</span>
+              </div>
+            </div>`;
+        ]]]
+      status: |
+        [[[
+          const st = entity.attributes.temperature ?? 0;
+          const color = 'rgb(155, 89, 182)'; // VIOLA PER LE CAMERE
+          return `
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${color}; color: white; font-weight: 800; font-size: 14px;">
+              SET: ${st}°
+            </div>`;
+        ]]]
+    extra_styles: |
+      @keyframes pulse-glow {
+        0% { filter: brightness(1); }
+        50% { filter: brightness(1.3); }
+        100% { filter: brightness(1); }
+      }
+  - type: custom:button-card
+    entity: climate.termostato_bagno
+    show_name: false
+    show_icon: false
+    show_label: true
+    styles:
+      grid:
+        - grid-template-areas: "'info' 'status'"
+        - grid-template-rows: 1fr 32px
+        - row-gap: 0px
+      card:
+        - border-radius: 12px 0px 12px 0px
+        - height: 110px
+        - width: 130px
+        - padding: 0px
+        - background-color: "#1c1c1c"
+        - border: 3px solid rgba(194, 171, 96, 0.3)
+        - overflow: hidden
+        - position: relative
+        - background-image: |
+            [[[
+              const s = states['climate.smarther_thermostat_heater_cooler'];
+              const isHeating = (entity.state === 'heat' && s && s.attributes.hvac_action === 'heating');
+              if (isHeating) return 'radial-gradient(circle at 50% 35%, rgba(255,111,34,0.35) 0%, rgba(255,111,34,0) 70%)';
+              return 'none';
+            ]]]
+        - animation: |
+            [[[ 
+              const s = states['climate.smarther_thermostat_heater_cooler'];
+              const isHeating = (entity.state === 'heat' && s && s.attributes.hvac_action === 'heating');
+              return isHeating ? 'pulse-glow 2s infinite' : 'none';
+            ]]]
+      custom_fields:
+        status:
+          - justify-self: stretch
+          - align-self: end
+    custom_fields:
+      info: |
+        [[[
+          const ct = entity.attributes.current_temperature ?? 0;
+          const parts = ct.toFixed(1).split('.');
+          return `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%;">
+              <div style="font-size: 13px; font-weight: 800; color: #c2ab60; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px;">BAGNO</div>
+              <div style="display: flex; align-items: baseline; color: white; line-height: 0.75; margin-top: 12px;">
+                <span style="font-size: 52px; font-weight: 600; letter-spacing: -2px;">${parts[0]}</span>
+                <span style="font-size: 24px; font-weight: 500; opacity: 0.8; margin-left: 1px;">.${parts[1]}°</span>
+              </div>
+            </div>`;
+        ]]]
+      status: |
+        [[[
+          const st = entity.attributes.temperature ?? 0;
+          const color = 'rgb(38, 183, 209)'; // AZZURRO PER I BAGNI
+          return `
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${color}; color: white; font-weight: 800; font-size: 14px;">
+              SET: ${st}°
+            </div>`;
+        ]]]
+    extra_styles: |
+      @keyframes pulse-glow {
+        0% { filter: brightness(1); }
+        50% { filter: brightness(1.3); }
+        100% { filter: brightness(1); }
+      }
+  - type: custom:button-card
+    entity: climate.smarther_thermostat_heater_cooler
+    show_name: false
+    show_icon: false
+    styles:
+      grid:
+        - grid-template-areas: "'info' 'status'"
+        - grid-template-rows: 1fr 32px
+        - row-gap: 0px
+      card:
+        - border-radius: 12px 0px 12px 0px
+        - height: 110px
+        - width: 130px
+        - padding: 0px
+        - background-color: "#1c1c1c"
+        - border: 3px solid rgba(194, 171, 96, 0.3)
+        - overflow: hidden
+      custom_fields:
+        status:
+          - justify-self: stretch
+          - align-self: end
+    custom_fields:
+      info: |
+        [[[
+          const isHeating = (entity.attributes.hvac_action === 'heating');
+          const icon = isHeating ? 'mdi:fire' : 'mdi:power-off';
+          const color = isHeating ? '#ff5722' : '#555';
+          return `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%;">
+              <div style="font-size: 13px; font-weight: 800; color: #c2ab60; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px;">CENTRALE</div>
+              <ha-icon icon="${icon}" style="color: ${color}; --mdc-icon-size: 40px; margin-top: 15px;"></ha-icon>
+            </div>`;
+        ]]]
+      status: |
+        [[[
+          const isHeating = (entity.attributes.hvac_action === 'heating');
+          const statusText = isHeating ? 'ACCESA' : 'SPENTA';
+          const bgColor = isHeating ? '#ff5722' : '#333';
+          return `
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${bgColor}; color: white; font-weight: 800; font-size: 14px; text-transform: uppercase;">
+              ${statusText}
+            </div>`;
+        ]]]
+  - type: custom:button-card
+    entity: climate.termostato_bagno_camera
+    show_name: false
+    show_icon: false
+    show_label: true
+    styles:
+      grid:
+        - grid-template-areas: "'info' 'status'"
+        - grid-template-rows: 1fr 32px
+        - row-gap: 0px
+      card:
+        - border-radius: 12px 0px 12px 0px
+        - height: 110px
+        - width: 130px
+        - padding: 0px
+        - background-color: "#1c1c1c"
+        - border: 3px solid rgba(194, 171, 96, 0.3)
+        - overflow: hidden
+        - position: relative
+        - background-image: |
+            [[[
+              const s = states['climate.smarther_thermostat_heater_cooler'];
+              const isHeating = (entity.state === 'heat' && s && s.attributes.hvac_action === 'heating');
+              if (isHeating) return 'radial-gradient(circle at 50% 35%, rgba(255,111,34,0.35) 0%, rgba(255,111,34,0) 70%)';
+              return 'none';
+            ]]]
+        - animation: |
+            [[[ 
+              const s = states['climate.smarther_thermostat_heater_cooler'];
+              const isHeating = (entity.state === 'heat' && s && s.attributes.hvac_action === 'heating');
+              return isHeating ? 'pulse-glow 2s infinite' : 'none';
+            ]]]
+      custom_fields:
+        status:
+          - justify-self: stretch
+          - align-self: end
+    custom_fields:
+      info: |
+        [[[
+          const ct = entity.attributes.current_temperature ?? 0;
+          const parts = ct.toFixed(1).split('.');
+          return `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%;">
+              <div style="font-size: 13px; font-weight: 800; color: #c2ab60; text-transform: uppercase; letter-spacing: 0.2px; margin-top: 10px;">BAGNO Camera</div>
+              <div style="display: flex; align-items: baseline; color: white; line-height: 0.75; margin-top: 12px;">
+                <span style="font-size: 52px; font-weight: 600; letter-spacing: -2px;">${parts[0]}</span>
+                <span style="font-size: 24px; font-weight: 500; opacity: 0.8; margin-left: 1px;">.${parts[1]}°</span>
+              </div>
+            </div>`;
+        ]]]
+      status: |
+        [[[
+          const st = entity.attributes.temperature ?? 0;
+          const color = 'rgb(38, 183, 209)'; // AZZURRO PER I BAGNI
+          return `
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${color}; color: white; font-weight: 800; font-size: 14px;">
+              SET: ${st}°
+            </div>`;
+        ]]]
+    extra_styles: |
+      @keyframes pulse-glow {
+        0% { filter: brightness(1); }
+        50% { filter: brightness(1.3); }
+        100% { filter: brightness(1); }
+      }
